@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glad mors dag!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+    @keyframes float1 { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-10px) rotate(-8deg)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0) rotate(5deg)} 50%{transform:translateY(-14px) rotate(5deg)} }
+    @keyframes float3 { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-8px) rotate(-3deg)} }
+    @keyframes float4 { 0%,100%{transform:translateY(0) rotate(10deg)} 50%{transform:translateY(-12px) rotate(10deg)} }
+    @keyframes float5 { 0%,100%{transform:translateY(0) rotate(-6deg)} 50%{transform:translateY(-9px) rotate(-6deg)} }
+    @keyframes popIn { 0%{transform:scale(0) rotate(-10deg);opacity:0} 70%{transform:scale(1.08) rotate(2deg)} 100%{transform:scale(1) rotate(0deg);opacity:1} }
+    @keyframes confettiFall {
+      0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+      100%{transform:translateY(420px) rotate(720deg);opacity:0}
+    }
+    .card {
+      position: relative;
+      background: linear-gradient(145deg, #FFF0F6 0%, #FBF0FF 50%, #F0F6FF 100%);
+      border-radius: 24px;
+      border: 2px solid #F4C0D1;
+      padding: 2.5rem 2rem 2rem;
+      max-width: 600px;
+      margin: 1rem auto;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .confetti-piece { position: absolute; opacity: 0; pointer-events: none; }
+    .corner-banner {
+      position: absolute;
+      top: 52px;
+      right: -50px;
+      background: #534AB7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      padding: 9px 68px;
+      transform: rotate(45deg);
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 8px rgba(83,74,183,0.2);
+    }
+    .title {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 500;
+      color: #D4537E;
+      margin: 0 0 0.3rem;
+      line-height: 1.1;
+      animation: popIn 0.7s cubic-bezier(.4,1.6,.6,1) 0.1s both;
+      font-family: var(--font-sans);
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #993556;
+      margin: 0 0 2rem;
+      animation: popIn 0.7s cubic-bezier(.4,1.6,.6,1) 0.3s both;
+      font-family: var(--font-sans);
+    }
+    .equipment-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 2rem;
+      margin: 0 0 2rem;
+      flex-wrap: wrap;
+    }
+    .item svg { display: block; }
+    .startavgift {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 500;
+      color: #534AB7;
+      font-family: var(--font-sans);
+      margin-bottom: 1.2rem;
+      animation: popIn 0.7s cubic-bezier(.4,1.6,.6,1) 0.6s both;
+    }
+    .cta-link {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-size: 14px;
+      color: #D4537E;
+      font-family: var(--font-sans);
+      text-decoration: none;
+      border-bottom: 1px solid #F4C0D1;
+      padding-bottom: 1px;
+      animation: popIn 0.6s cubic-bezier(.4,1.6,.6,1) 0.9s both;
+      transition: all 0.3s ease;
+    }
+    .cta-link:hover {
+      color: #993556;
+      border-bottom-color: #D4537E;
+    }
+    .click-hint {
+      font-size: 12px;
+      color: #B4B2A9;
+      font-family: var(--font-sans);
+      margin-top: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card" onclick="celebrate()">
+    <div id="confetti-container"></div>
+    <div class="corner-banner">Du är redan ett proffs</div>
+
+    <p class="title">Glad mors dag!</p>
+    <p class="subtitle">Till världens starkaste mamma</p>
+
+    <div class="equipment-row">
+      <!-- Hantlar -->
+      <div class="item" style="animation: float1 3s ease-in-out infinite;">
+        <svg width="72" height="52" viewBox="0 0 72 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="18" width="14" height="16" rx="4" fill="#D4537E"/>
+          <rect x="58" y="18" width="14" height="16" rx="4" fill="#D4537E"/>
+          <rect x="10" y="22" width="6" height="8" rx="2" fill="#993556"/>
+          <rect x="56" y="22" width="6" height="8" rx="2" fill="#993556"/>
+          <rect x="16" y="24" width="40" height="4" rx="2" fill="#534AB7"/>
+        </svg>
+      </div>
+
+      <!-- Yogamatta — liggande med synlig upprullad ände -->
+      <div class="item" style="animation: float2 3.5s ease-in-out infinite;">
+        <svg width="80" height="52" viewBox="0 0 80 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Yogamatta">
+          <!-- mattans kropp -->
+          <rect x="8" y="14" width="64" height="24" rx="4" fill="#5DCAA5"/>
+          <!-- ränder längs mattan -->
+          <rect x="8" y="19" width="64" height="4" rx="0" fill="#1D9E75" opacity="0.5"/>
+          <rect x="8" y="29" width="64" height="4" rx="0" fill="#1D9E75" opacity="0.5"/>
+          <!-- upprullad vänster ände -->
+          <ellipse cx="8" cy="26" rx="6" ry="12" fill="#3DB88A"/>
+          <ellipse cx="8" cy="26" rx="3" ry="8" fill="#1D9E75"/>
+          <!-- upprullad höger ände -->
+          <ellipse cx="72" cy="26" rx="6" ry="12" fill="#3DB88A"/>
+          <ellipse cx="72" cy="26" rx="3" ry="8" fill="#1D9E75"/>
+          <!-- skugga under -->
+          <ellipse cx="40" cy="48" rx="30" ry="4" fill="#1D9E75" opacity="0.15"/>
+        </svg>
+      </div>
+
+      <!-- Hopprep -->
+      <div class="item" style="animation: float3 2.8s ease-in-out infinite;">
+        <svg width="68" height="64" viewBox="0 0 68 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="24" width="10" height="22" rx="5" fill="#BA7517"/>
+          <rect x="58" y="24" width="10" height="22" rx="5" fill="#BA7517"/>
+          <path d="M10 35 Q34 2 58 35" stroke="#534AB7" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Kettlebell -->
+      <div class="item" style="animation: float4 3.2s ease-in-out infinite;">
+        <svg width="54" height="64" viewBox="0 0 54 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="27" cy="40" r="22" fill="#D85A30"/>
+          <rect x="19" y="14" width="16" height="10" rx="4" fill="#993C1D" opacity="0.7"/>
+          <path d="M14 20 Q8 10 14 4 Q20 0 27 2 Q34 0 40 4 Q46 10 40 20" stroke="#D85A30" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="27" cy="42" rx="10" ry="5" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+      </div>
+
+      <!-- Vattenflaska -->
+      <div class="item" style="animation: float5 3.7s ease-in-out infinite;">
+        <svg width="38" height="64" viewBox="0 0 38 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="11" y="2" width="16" height="8" rx="4" fill="#AFA9EC"/>
+          <rect x="8" y="10" width="22" height="50" rx="8" fill="#7F77DD"/>
+          <rect x="10" y="10" width="8" height="50" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="8" y="38" width="22" height="22" rx="8" fill="#1D9E75" opacity="0.5"/>
+          <text x="19" y="55" text-anchor="middle" font-size="10" fill="white" font-family="sans-serif">H₂O</text>
+        </svg>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <p class="startavgift">Vi har löst startavgiften</p>
+      <a class="cta-link" href="https://www.hstudion.se/borja-trana/" onclick="event.stopPropagation()">Börja träna på H Studion →</a>
+      <p class="click-hint">Tryck på kortet för konfetti!</p>
+    </div>
+  </div>
+
+  <script>
+    function celebrate() {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#D4537E','#7F77DD','#5DCAA5','#EF9F27','#D85A30','#378ADD','#F4C0D1'];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.cssText = `
+          left: ${Math.random()*100}%;
+          top: -10px;
+          background: ${colors[Math.floor(Math.random()*colors.length)]};
+          animation: confettiFall ${1.2 + Math.random()*1.5}s ease-in ${Math.random()*0.8}s forwards;
+          width: ${6+Math.random()*8}px;
+          height: ${6+Math.random()*8}px;
+          border-radius: ${Math.random()>0.5?'50%':'2px'};
+        `;
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
